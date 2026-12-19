@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Popes</title>
+    <meta
+      name="description"
+      content="A chronological reader of the researched popes, with reign notes, syntheses, and source pages drawn from the wiki."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main" id="skip-link">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#/" data-nav="home">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <span>
+            <strong>The Popes</strong>
+            <em>Research wiki reader</em>
+          </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          Menu
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Primary">
+          <a href="#/" data-nav="home">Timeline</a>
+          <a href="#/acts" data-nav="acts">Opened acts</a>
+          <a href="#/concepts" data-nav="concepts">Concepts</a>
+          <a href="#/syntheses" data-nav="syntheses">Syntheses</a>
+          <a href="#/sources" data-nav="sources">Sources</a>
+          <a href="#/about" data-nav="about">About</a>
+        </nav>
+        <form class="search" role="search" id="search-form">
+          <label class="sr-only" for="search-input">Search the wiki</label>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search popes, dates, sources…"
+            autocomplete="off"
+          />
+        </form>
+      </div>
+    </header>
+    <div id="search-panel" class="search-panel" hidden></div>
+    <main id="main" class="site-main" tabindex="-1"></main>
+    <footer class="site-footer">
+      <p>
+        Built from the research wiki. Official totals, reign dates, and fame lines stay as the
+        opened pages print them.
+      </p>
+      <p>
+        <a href="https://acolyer13.github.io/popes/">acolyer13.github.io/popes</a>
+      </p>
+    </footer>
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

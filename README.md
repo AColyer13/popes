@@ -1,47 +1,22 @@
 # The Popes
 
-A skeleton [Next.js](https://nextjs.org) site for a reference of the popes. Each pope entry is meant to record one fact: what he is most famous for.
+A zero-dependency static reader for the researched papal sequence. The site is generated from the wiki in `research/wiki/`: pope entries, concepts, syntheses, and source pages. Official totals, reign dates, and fame lines stay as those pages print them, including contested pairs.
 
-The routes, layout, and typed example data are in place. Historical writing, sources, and any real lookup behavior are left for the owner.
+Live site: [https://acolyer13.github.io/popes/](https://acolyer13.github.io/popes/)
 
-## Planned sections
-
-| Section | Route | Status |
-| --- | --- | --- |
-| Landing page | `/` | Skeleton |
-| Popes timeline | `/popes` | Skeleton, fed by example data |
-| Pope detail | `/popes/[slug]` | Skeleton, one page per example slug |
-| Overview of the papacy | `/papacy` | Placeholder |
-| Most famous popes | `/famous` | Placeholder |
-| Sources | `/sources` | Placeholder |
-
-## Example data
-
-Pope records live in `data/popes.ts`.
-
-```ts
-type Pope = {
-  slug: string;
-  name: string;
-  regnalNumber: number;
-  years: string;
-  mostFamousFor: string;
-};
-```
-
-The file ships with three entries (`Example I`, `Example II`, `Example III`). They are marked `EXAMPLE ENTRY` and are there so the timeline and detail route have something to render. Replace them.
-
-## Run locally
+## Local build
 
 ```bash
-npm install
-npm run dev
+node scripts/build.js
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+That command parses the wiki markdown, writes an allowlisted `_site/` directory, and fails if entries are empty, internal links are broken, or internal lab and log files leak into the output.
 
-## Build
+Open `_site/index.html` through any static file server. Hash routes such as `#/pope/leo-i` work on GitHub Pages without extra rewrite rules.
 
-```bash
-npm run build
-```
+## What the reader includes
+
+- Chronological timeline with century and era filters
+- Instant client-side search
+- Profile pages with key facts, logged claims, and linked syntheses
+- Deep links of the form `https://acolyer13.github.io/popes/#/pope/gregory-i`
